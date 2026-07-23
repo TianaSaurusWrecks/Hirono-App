@@ -107,7 +107,13 @@ export async function getServerSideProps({ params }) {
     );
 
     if (!response.ok) {
-        return {notFound: true };
+        // return {notFound: true };
+        return {
+            redirect: {
+                destination: "/404",
+                permanent: false,
+            },
+        };
     }
 
     const figure = await response.json();

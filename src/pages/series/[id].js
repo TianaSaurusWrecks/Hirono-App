@@ -56,7 +56,13 @@ export default function SeriesDetails({ series }) {
         );
 
         if (!response.ok) {
-            return { notFound: true };
+            // return { notFound: true };
+            return {
+                redirect: {
+                    destination: "/404",
+                    permanent: false,
+                },
+            };
         }
 
         const series = await response.json();
